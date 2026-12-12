@@ -1,0 +1,17 @@
+{
+  "name": "saucedemo-qa-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Manual + automated QA of the SauceDemo web app: test plan, 30 test cases, evidence and bug reports.",
+  "scripts": {
+    "test": "node scripts/run-all.js",
+    "report": "node scripts/build-report.js",
+    "docs": "node scripts/build-test-cases.js",
+    "show-report": "playwright show-report reports/html",
+    "reviewed-report": "node scripts/build-reviewed-report.js"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@playwright/test": "^1.66.0"
+  }
+}

@@ -1,0 +1,67 @@
+"ID","Area","Title","Type","Priority","Preconditions","Steps","Expected Result","Actual Result","Status"
+"TC-01","Login","Valid login with standard user","Positive","P1","On the login page","1. Enter username ""standard_user""
+2. Enter the demo password
+3. Click Login","User lands on /inventory.html and the page title shows ""Products"".","",""
+"TC-02","Login","Login with both fields empty","Negative","P2","On the login page","1. Leave username and password empty
+2. Click Login","Error ""Epic sadface: Username is required"" is shown; user stays on the login page.","",""
+"TC-03","Login","Login with username but no password","Negative","P2","On the login page","1. Enter username ""standard_user""
+2. Leave password empty
+3. Click Login","Error ""Epic sadface: Password is required"" is shown.","",""
+"TC-04","Login","Login with wrong password","Negative","P1","On the login page","1. Enter username ""standard_user""
+2. Enter password ""wrong_password""
+3. Click Login","Error ""Epic sadface: Username and password do not match any user in this service"" is shown.","",""
+"TC-05","Login","Locked-out user cannot log in","Negative","P1","On the login page","1. Enter username ""locked_out_user""
+2. Enter the demo password
+3. Click Login","Error ""Epic sadface: Sorry, this user has been locked out."" is shown; user stays on the login page.","",""
+"TC-06","Login","Login error message can be dismissed","UI","P3","A login error is visible (e.g. after TC-02)","1. Click Login with empty fields
+2. Click the X button on the error message","The error message disappears.","",""
+"TC-07","Login","Inventory page cannot be opened without logging in","Security (basic)","P1","Not logged in (fresh browser)","1. Open https://www.saucedemo.com/inventory.html directly","User is sent to the login page with ""Epic sadface: You can only access '/inventory.html' when you are logged in.""","",""
+"TC-08","Login","Logout ends the session","Security (basic)","P1","Logged in as standard_user","1. Open the menu
+2. Click Logout
+3. Open /inventory.html directly","After logout the user is on the login page, and opening /inventory.html redirects back to login.","",""
+"TC-09","Products","Every product card shows complete information","Positive","P2","Logged in as standard_user","1. Look at every product card on the inventory page","Each card has a name, a description, a price starting with ""$"", an image and an ""Add to cart"" button.","",""
+"TC-10","Products","Default sort is Name (A to Z)","Positive","P2","Logged in as standard_user","1. Open the inventory page without changing the sort","Products are listed alphabetically A to Z.","",""
+"TC-11","Products","Sort by Name (Z to A)","Positive","P2","Logged in as standard_user","1. Choose ""Name (Z to A)"" in the sort dropdown","Products are listed alphabetically Z to A.","",""
+"TC-12","Products","Sort by Price (low to high)","Positive","P2","Logged in as standard_user","1. Choose ""Price (low to high)"" in the sort dropdown","Prices are in ascending order.","",""
+"TC-13","Products","Sort by Price (high to low)","Positive","P2","Logged in as standard_user","1. Choose ""Price (high to low)"" in the sort dropdown","Prices are in descending order.","",""
+"TC-14","Products","Product detail page matches the listing","Positive","P2","Logged in as standard_user","1. Note the name and price of the first product
+2. Click its name
+3. Compare, then click ""Back to products""","Detail page shows the same name and price; ""Back to products"" returns to the inventory page.","",""
+"TC-15","Cart","Add one item to the cart","Positive","P1","Logged in as standard_user, cart empty","1. Click ""Add to cart"" on Sauce Labs Backpack","Cart badge shows ""1"" and the button changes to ""Remove"".","",""
+"TC-16","Cart","Add three items and review the cart","Positive","P1","Logged in as standard_user, cart empty","1. Add Backpack, Bike Light and Bolt T-Shirt
+2. Open the cart","Badge shows ""3""; the cart lists exactly those 3 products, each with quantity 1.","",""
+"TC-17","Cart","Remove an item on the cart page","Positive","P2","Cart contains 3 items","1. Open the cart
+2. Click ""Remove"" on one item","That item disappears from the cart and the badge shows ""2"".","",""
+"TC-18","Cart","Cart contents survive a page reload","Positive","P2","Cart contains 1 item","1. Reload the page","Cart badge still shows ""1"".","",""
+"TC-19","Checkout","Checkout without First Name","Negative","P2","Cart has 1 item, on ""Your Information"" step","1. Leave First Name empty, fill Last Name and Postal Code
+2. Click Continue","Error ""Error: First Name is required""; user stays on the same step.","",""
+"TC-20","Checkout","Checkout without Last Name","Negative","P2","Cart has 1 item, on ""Your Information"" step","1. Fill First Name and Postal Code, leave Last Name empty
+2. Click Continue","Error ""Error: Last Name is required"".","",""
+"TC-21","Checkout","Checkout without Postal Code","Negative","P2","Cart has 1 item, on ""Your Information"" step","1. Fill First Name and Last Name, leave Postal Code empty
+2. Click Continue","Error ""Error: Postal Code is required"".","",""
+"TC-22","Checkout","Order totals are calculated correctly","Calculation","P1","Cart has 2 items, valid information entered","1. Reach the Checkout: Overview page
+2. Add up the item prices
+3. Compare with Item total, Tax and Total","Item total = sum of item prices, and Total = Item total + Tax (to the cent).","",""
+"TC-23","Checkout","Complete an order end-to-end","Positive","P1","Logged in as standard_user, cart empty","1. Add 1 item
+2. Cart > Checkout
+3. Fill valid information > Continue
+4. Click Finish","""Thank you for your order!"" is shown and the cart badge is gone.","",""
+"TC-24","Checkout","Cancel on the overview page keeps the cart","Positive","P3","Cart has 1 item, on Checkout: Overview","1. Click Cancel","User returns to the inventory page and the cart badge still shows ""1"".","",""
+"TC-25","Edge case","Order cannot be placed with an empty cart","Negative","P2","Logged in as standard_user, cart empty","1. Open the cart
+2. Click Checkout
+3. Fill valid information > Continue
+4. Click Finish","Checkout is blocked or a warning is shown; an empty order should not be completed. (No written spec: this is the normal e-commerce expectation.)","",""
+"TC-26","Edge case","Spaces-only values are rejected in checkout form","Negative","P3","Cart has 1 item, on ""Your Information"" step","1. Type only spaces into First Name, Last Name and Postal Code
+2. Click Continue","Fields are treated as empty and an error is shown; user does not move to the overview. (No written spec.)","",""
+"TC-27","Edge case","Script-like input in checkout form does not execute","Security (basic)","P2","Cart has 1 item, on ""Your Information"" step","1. First Name: <script>alert(1)</script>
+2. Last Name: <img src=x onerror=alert(1)>
+3. Postal Code: 12345
+4. Continue > Finish","No browser alert/dialog appears at any point. (Limited check: the site never displays these values back.)","",""
+"TC-28","Cross-user","problem_user sees correct images and working sort","Regression","P2","Logged in as problem_user","1. Check every product image is different
+2. Sort by Name (Z to A)","Same as standard_user: each product has its own image, and Z to A sorting works.","",""
+"TC-29","Cross-user","error_user can complete a purchase","Regression","P1","Logged in as error_user","1. Add 1 item
+2. Cart > Checkout
+3. Fill valid information > Continue
+4. Click Finish","Same as standard_user: ""Thank you for your order!"" is shown.","",""
+"TC-30","Cross-user","performance_glitch_user login completes in reasonable time","Performance (basic)","P3","On the login page","1. Log in as performance_glitch_user
+2. Measure time from clicking Login until ""Products"" is visible","Inventory page loads within 3 seconds. (Single measurement from my connection, not a load test.)","",""
