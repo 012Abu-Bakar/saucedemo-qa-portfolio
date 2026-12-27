@@ -46,6 +46,12 @@ for an order with no items.
 Evidence:      evidence/TC-25.png
 Reproducibility: seen in 1 automated run — confirm manually
 Impact:        In a real shop this creates empty orders in the order system and confuses users.
+
+Root cause (read from the public front-end code, 27 Dec 2026):
+The Checkout and Finish buttons go straight to the next page. Neither one checks how many
+items are in the cart, so an empty item list is accepted and a $0 order is built.
+Suggested fix: disable Checkout when the cart is empty, and check again at Finish
+(a real shop must also check on the server).
 ```
 
 ---
@@ -158,6 +164,11 @@ and the order can be finished with no real name or postal code.
 Evidence:      evidence/TC-26-failure.png
 Reproducibility: seen in 1 automated run — confirm manually
 Impact:        Orders with blank customer details; the required-field checks only catch truly empty fields.
+
+Root cause (read from the public front-end code, 27 Dec 2026):
+Each required field is only checked for being empty. A space counts as text, so "   " passes,
+and the value is never trimmed.
+Suggested fix: trim each value before the required check (and repeat the check on the server).
 ```
 
 ---
